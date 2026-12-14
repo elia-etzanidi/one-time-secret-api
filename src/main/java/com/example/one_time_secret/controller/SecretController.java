@@ -40,7 +40,8 @@ public class SecretController {
             return ResponseEntity.notFound().build();
         }
 
-        return ResponseEntity.ok(
-                new SecretResponse(secret.get()));
+        return ResponseEntity.ok()
+                .header("Cache-Control", "no-store")
+                .body(new SecretResponse(secret.get()));
     }
 }
